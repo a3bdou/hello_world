@@ -136,7 +136,7 @@ try:
         code = response["code"]
         msg = response["message"]
         if msg == "Too Many Attempts.":attempt += 1
-        attempt = (timeout + 1) if msg == "Too Many Attempts." else 0
+        attempt = (attempt + 1) if msg == "Too Many Attempts." else 0
         timeout = 1
         match (code, msg):
             case (400, "auth.errors.paymentPasswordInvalid"):
