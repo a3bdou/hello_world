@@ -146,7 +146,7 @@ try:
             case (401, "页面已过期，请刷新后重试"):
                 active = True
             case (429, "Too Many Attempts."):
-                timeout *= attempt
+                timeout = attempt * 5
             case (_, _):
                 msg = response["message"]
                 send2Telegram(f'{response} {key}')
