@@ -8,6 +8,6 @@
     }
   },
   "deploy": {
-    "startCommand": "python main.py keys"
+    "startCommand": "python main.py keys.txt"
   }
 }
