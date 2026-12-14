@@ -1,7 +1,13 @@
 {
   "$schema": "https://schema.railpack.com",
   "provider": "python",
+  "steps": {
+    "playwright": {
+      "inputs": [{ "step": "install" }],
+      "commands": ["playwright install --with-deps chromium"]
+    }
+  },
   "deploy": {
-    "startCommand": "python test.py"
+    "startCommand": "python main.py keys"
   }
 }
