@@ -117,15 +117,17 @@ try:
     url = os.getenv("URL")
     keys = getKeysFile(sys.argv[1])
     i = 0
-    active = True
+    active_auth = True
+    active_token = True
     attempt = 0
     while(i < len(keys)):
         key = keys[i]
-        if active: 
+        if active_auth: 
             cookies = get_cookies(url)
             auth = get_auth(url, cookies)
-
-        active = False
+        elif active_token: cookies = get_cookies(url)
+        active_auth = False
+        active_token = False
 
         if auth is None:
             time.sleep(1)
@@ -144,7 +146,9 @@ try:
             case (400, "auth.errors.paymentPasswordLocked"):
                 timeout = 300
             case (401, "页面已过期，请刷新后重试"):
-                active = True
+                active_token = True
+            case (401, "未登录或登录已过期"):
+                active_auth = True
             case (429, "Too Many Attempts."):
                 timeout = attempt * 5
             case (_, _):
